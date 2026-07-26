@@ -13,10 +13,27 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+const title = "HealthArchive — Healthcare support for parents in India";
+const description =
+  "An annual healthcare support membership for parents living independently in India — a Care Partner on the ground, and a family that's always in the loop.";
+
 export const metadata: Metadata = {
-  title: "HealthArchive — Healthcare support for parents in India",
-  description:
-    "An annual healthcare support membership for parents living independently in India — a Care Partner on the ground, and a family that's always in the loop.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "HealthArchive",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
