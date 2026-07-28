@@ -14,17 +14,15 @@ const moments = [
 
 export function WhyAnnual() {
   return (
-    <section className="grain relative bg-paper py-24 sm:py-32">
+    <section className="grain relative bg-sand py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
         <BlurFade>
-          <Eyebrow tone="light" center>
-            Why annual
-          </Eyebrow>
+          <Eyebrow center>Why annual</Eyebrow>
         </BlurFade>
         <BlurFade delay={0.1}>
           <h2 className="mx-auto mt-5 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Healthcare isn&apos;t one visit.{" "}
-            <span className="text-marigold">It&apos;s a year.</span>
+            <span className="text-marigold-deep">It&apos;s a year.</span>
           </h2>
         </BlurFade>
         <BlurFade delay={0.2}>

@@ -29,17 +29,17 @@ function Check({ className = "text-betel" }: { className?: string }) {
 
 export function Pricing() {
   return (
-    <section id="membership" className="relative overflow-hidden bg-indigo-deep py-24 sm:py-32">
+    <section id="membership" className="grain relative overflow-hidden bg-sand py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-marigold/8 blur-[130px]"
+        className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-marigold/12 blur-[130px]"
       />
       <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
         <BlurFade>
           <Eyebrow center>Membership</Eyebrow>
         </BlurFade>
         <BlurFade delay={0.1}>
-          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-paper-white sm:text-4xl">
+          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Choose the level of support that fits.
           </h2>
         </BlurFade>
@@ -47,47 +47,47 @@ export function Pricing() {
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {/* Essential */}
           <BlurFade delay={0.15}>
-            <article className="flex h-full flex-col rounded-3xl border border-betel/40 bg-indigo-ha/60 p-8 backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#7fae90]">
+            <article className="flex h-full flex-col rounded-3xl border border-line bg-paper-white p-8 shadow-[0_4px_24px_-12px_rgba(29,43,69,0.15)]">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-betel">
                 Essential
               </p>
               <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-5xl font-semibold tracking-tight text-paper-white">
+                <span className="text-5xl font-semibold tracking-tight text-ink">
                   $600
                 </span>
-                <span className="text-muted-dark">/yr</span>
+                <span className="text-muted">/yr</span>
               </div>
-              <p className="mt-1 font-mono text-xs text-muted-dark/70">
+              <p className="mt-1 font-mono text-xs text-muted">
                 ≈ $50/month equivalent
               </p>
-              <div className="ledger-rule mt-6 text-muted-dark" />
-              <ul className="mt-6 flex-1 space-y-3.5 text-[15px] font-light text-muted-dark">
+              <div className="ledger-rule mt-6 text-ink" />
+              <ul className="mt-6 flex-1 space-y-3.5 text-[15px] font-light text-muted">
                 <li className="flex gap-3">
-                  <Check className="text-[#7fae90]" />
+                  <Check className="text-betel" />
                   <span>
-                    <strong className="font-semibold text-paper-white">4</strong>{" "}
+                    <strong className="font-semibold text-ink">4</strong>{" "}
                     scheduled home health visits{" "}
-                    <span className="font-mono text-xs text-[#7fae90]">/ parent</span>
+                    <span className="font-mono text-xs text-betel">/ parent</span>
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <Check className="text-[#7fae90]" />
+                  <Check className="text-betel" />
                   <span>
-                    <strong className="font-semibold text-paper-white">2</strong>{" "}
+                    <strong className="font-semibold text-ink">2</strong>{" "}
                     accompanied doctor visits{" "}
-                    <span className="font-mono text-xs text-[#7fae90]">/ parent</span>
+                    <span className="font-mono text-xs text-betel">/ parent</span>
                   </span>
                 </li>
                 {sharedFeatures.map((f) => (
                   <li key={f} className="flex gap-3">
-                    <Check className="text-[#7fae90]" />
+                    <Check className="text-betel" />
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
               <a
                 href="#membership"
-                className="mt-8 rounded-full border border-[#7fae90]/50 py-3.5 text-center text-[15px] font-semibold text-[#a9cbb6] transition-colors hover:bg-betel hover:text-paper-white"
+                className="mt-8 rounded-full border border-betel/50 py-3.5 text-center text-[15px] font-semibold text-betel transition-colors hover:bg-betel hover:text-paper-white"
               >
                 Choose Essential
               </a>
@@ -96,8 +96,8 @@ export function Pricing() {
 
           {/* Care */}
           <BlurFade delay={0.25}>
-            <article className="relative flex h-full flex-col rounded-3xl border-2 border-marigold bg-gradient-to-b from-indigo-ha to-indigo-deep p-8 shadow-[0_30px_80px_-30px_rgba(232,152,58,0.4)]">
-              <span className="absolute -top-3.5 right-8 rounded-full bg-marigold px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-deep">
+            <article className="relative flex h-full flex-col rounded-3xl border-2 border-marigold bg-gradient-to-b from-indigo-ha to-indigo-deep p-8 shadow-[0_30px_70px_-28px_rgba(29,43,69,0.55)]">
+              <span className="absolute -top-3.5 right-8 rounded-full bg-marigold px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-[0_4px_12px_-4px_rgba(157,90,18,0.6)]">
                 Most chosen
               </span>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-marigold-light">
@@ -139,7 +139,7 @@ export function Pricing() {
               </ul>
               <a
                 href="#membership"
-                className="mt-8 rounded-full bg-marigold py-3.5 text-center text-[15px] font-semibold text-indigo-deep transition-colors hover:bg-marigold-light"
+                className="mt-8 rounded-full bg-marigold py-3.5 text-center text-[15px] font-semibold text-white transition-colors hover:bg-marigold-light hover:text-indigo-deep"
               >
                 Choose Care
               </a>
@@ -148,7 +148,7 @@ export function Pricing() {
         </div>
 
         <BlurFade delay={0.3}>
-          <p className="mx-auto mt-10 max-w-2xl text-center text-sm font-light leading-relaxed text-muted-dark/80">
+          <p className="mx-auto mt-10 max-w-2xl text-center text-sm font-light leading-relaxed text-muted">
             Visit allowances are per parent. Enroll both parents under one
             membership and each receives their own schedule of home visits and
             accompanied doctor visits.

@@ -39,10 +39,10 @@ function YearColumn({
   entries: Entry[];
   tone: "essential" | "care";
 }) {
-  const accent = tone === "care" ? "text-marigold" : "text-betel";
+  const accent = tone === "care" ? "text-marigold-deep" : "text-betel";
   const border = tone === "care" ? "border-marigold/50" : "border-betel/40";
   return (
-    <article className={`rounded-3xl border ${border} bg-paper-white p-7 shadow-sm sm:p-9`}>
+    <article className={`rounded-3xl border ${border} bg-paper-white p-7 shadow-[0_2px_12px_-4px_rgba(29,43,69,0.08)] sm:p-9`}>
       <div className="flex items-baseline justify-between gap-3">
         <h3 className={`text-2xl font-semibold tracking-tight ${tone === "care" ? "text-ink" : "text-ink"}`}>
           {title}
@@ -50,7 +50,7 @@ function YearColumn({
         <span
           className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider ${
             tone === "care"
-              ? "border-marigold/40 bg-marigold/10 text-[#b06f1d]"
+              ? "border-marigold/40 bg-marigold/10 text-marigold-deep"
               : "border-betel/30 bg-betel/10 text-betel"
           }`}
         >
@@ -84,7 +84,7 @@ function YearColumn({
                 {e.bloodwork ? (
                   <>
                     {e.what.split("→")[0]}→{" "}
-                    <strong className="font-semibold text-[#b06f1d]">
+                    <strong className="font-semibold text-marigold-deep">
                       {e.what.split("→")[1].trim()}
                     </strong>
                   </>
@@ -102,10 +102,10 @@ function YearColumn({
 
 export function YearExample() {
   return (
-    <section className="grain relative bg-paper py-24 sm:py-32">
+    <section className="grain relative bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <BlurFade>
-          <Eyebrow tone="light">
+          <Eyebrow>
             A year with HealthArchive (illustrative example)
           </Eyebrow>
         </BlurFade>

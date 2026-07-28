@@ -10,7 +10,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-paper-white/8 bg-indigo-ha/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/8 bg-cream/80 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#top">
           <Logo />
@@ -21,7 +21,7 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-muted-dark transition-colors hover:text-marigold-light"
+              className="text-sm text-ink-soft transition-colors hover:text-marigold-deep"
             >
               {l.label}
             </a>
@@ -30,7 +30,7 @@ export function Nav() {
 
         <a
           href="#membership"
-          className="rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-indigo-deep transition-all hover:bg-marigold-light"
+          className="rounded-full bg-marigold px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(157,90,18,0.5)] transition-all hover:bg-marigold-deep"
         >
           Get started
         </a>

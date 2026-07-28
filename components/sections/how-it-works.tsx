@@ -21,14 +21,14 @@ export function HowItWorks() {
     reduce ? 0 : 0.15 + (i / (steps.length - 1)) * LINE_DURATION * 0.82;
 
   return (
-    <section id="how" className="relative overflow-hidden bg-indigo-ha py-24 sm:py-32">
-      <DotPattern className="text-paper-white/5 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
+    <section id="how" className="relative overflow-hidden bg-paper-white py-24 sm:py-32">
+      <DotPattern className="text-ink/6 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <BlurFade>
           <Eyebrow center>How it works</Eyebrow>
         </BlurFade>
         <BlurFade delay={0.1}>
-          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-paper-white sm:text-4xl">
+          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Five steps, running quietly in the background.
           </h2>
         </BlurFade>
@@ -45,8 +45,8 @@ export function HowItWorks() {
             aria-hidden="true"
             className="absolute left-6 top-0 h-full w-px md:left-0 md:top-6 md:h-px md:w-full"
           >
-            <div className="ledger-rule hidden h-px w-full text-muted-dark md:block" />
-            <div className="absolute inset-0 w-px bg-gradient-to-b from-muted-dark/30 via-muted-dark/30 to-transparent md:hidden" />
+            <div className="ledger-rule hidden h-px w-full text-ink md:block" />
+            <div className="absolute inset-0 w-px bg-gradient-to-b from-ink/20 via-ink/20 to-transparent md:hidden" />
             {/* Drawing line */}
             <motion.div
               variants={{
@@ -56,7 +56,7 @@ export function HowItWorks() {
                   transition: { duration: LINE_DURATION, ease: "easeInOut", delay: 0.15 },
                 },
               }}
-              className="absolute inset-0 hidden origin-left bg-gradient-to-r from-marigold/80 via-marigold to-marigold-light md:block"
+              className="absolute inset-0 hidden origin-left bg-gradient-to-r from-marigold-deep via-marigold to-marigold md:block"
             />
             {/* Traveling spark at the tip of the line */}
             {!reduce && (
@@ -69,7 +69,7 @@ export function HowItWorks() {
                     transition: { duration: LINE_DURATION, ease: "easeInOut", delay: 0.15 },
                   },
                 }}
-                className="absolute top-1/2 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold-light shadow-[0_0_16px_4px_rgba(243,192,122,0.5)] md:block"
+                className="absolute top-1/2 hidden size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold shadow-[0_0_16px_4px_rgba(226,137,42,0.45)] md:block"
               />
             )}
           </div>
@@ -100,15 +100,15 @@ export function HowItWorks() {
                     },
                   },
                 }}
-                className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-marigold bg-indigo-ha font-mono text-sm font-semibold text-marigold shadow-[0_0_0_6px_rgba(20,33,61,1)] md:mx-auto"
+                className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-marigold bg-paper-white font-mono text-sm font-semibold text-marigold-deep shadow-[0_0_0_6px_#ffffff,0_6px_16px_-6px_rgba(157,90,18,0.35)] md:mx-auto"
               >
                 {String(i + 1).padStart(2, "0")}
               </motion.span>
               <div className="pt-1.5 md:pt-6">
-                <p className="text-lg font-medium leading-snug text-paper-white">
+                <p className="text-lg font-medium leading-snug text-ink">
                   {step.title}
                 </p>
-                <p className="mt-2 text-sm font-light leading-relaxed text-muted-dark">
+                <p className="mt-2 text-sm font-light leading-relaxed text-muted">
                   {step.detail}
                 </p>
               </div>

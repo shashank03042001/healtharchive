@@ -7,35 +7,27 @@ export function FlightPath() {
         role="img"
         aria-label="A dashed flight path connecting you, abroad, to your parents in India — ending at their Health Archive"
       >
-        <defs>
-          <linearGradient id="fp-glow" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#F3C07A" stopOpacity="0.15" />
-            <stop offset="50%" stopColor="#E8983A" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#F3C07A" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-
         {/* Flight path */}
         <path
           id="fp-path"
           d="M 70 180 C 200 40, 520 40, 640 168"
           fill="none"
-          stroke="#E8983A"
+          stroke="#E2892A"
           strokeWidth="2"
           strokeDasharray="2 9"
           strokeLinecap="round"
-          opacity="0.85"
+          opacity="0.9"
         />
 
         {/* Traveling dot (hidden when reduced motion is preferred) */}
         <g className="motion-reduce:hidden">
-          <circle r="5" fill="#F3C07A">
-            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+          <circle r="11" fill="#E2892A" opacity="0.18">
+            <animateMotion dur="6s" repeatCount="indefinite">
               <mpath href="#fp-path" />
             </animateMotion>
           </circle>
-          <circle r="10" fill="#F3C07A" opacity="0.25">
-            <animateMotion dur="6s" repeatCount="indefinite">
+          <circle r="5" fill="#E2892A">
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
               <mpath href="#fp-path" />
             </animateMotion>
           </circle>
@@ -43,13 +35,13 @@ export function FlightPath() {
 
         {/* YOU pin */}
         <g transform="translate(70 180)">
-          <circle r="26" fill="none" stroke="#B9C0D4" strokeOpacity="0.3" />
-          <circle r="7" fill="#FDFBF5" />
-          <circle r="7" fill="none" stroke="#E8983A" strokeWidth="2" />
+          <circle r="26" fill="none" stroke="#1D2B45" strokeOpacity="0.15" />
+          <circle r="7" fill="#FFFFFF" />
+          <circle r="7" fill="none" stroke="#3D6B4E" strokeWidth="2" />
           <text
             y="52"
             textAnchor="middle"
-            className="fill-[#B9C0D4]"
+            className="fill-[#3D6B4E]"
             style={{ font: "600 12px var(--font-plex-mono)", letterSpacing: "0.2em" }}
           >
             YOU
@@ -57,7 +49,7 @@ export function FlightPath() {
           <text
             y="70"
             textAnchor="middle"
-            className="fill-[#7A8199]"
+            className="fill-[#6F6759]"
             style={{ font: "400 11px var(--font-outfit)" }}
           >
             abroad
@@ -66,12 +58,12 @@ export function FlightPath() {
 
         {/* THEM pin + archive folder at landing point */}
         <g transform="translate(640 168)">
-          <circle r="26" fill="none" stroke="#E8983A" strokeOpacity="0.4" />
-          <circle r="7" fill="#E8983A" />
+          <circle r="26" fill="none" stroke="#E2892A" strokeOpacity="0.45" />
+          <circle r="7" fill="#E2892A" />
           <text
             y="52"
             textAnchor="middle"
-            className="fill-[#F3C07A]"
+            className="fill-[#9D5A12]"
             style={{ font: "600 12px var(--font-plex-mono)", letterSpacing: "0.2em" }}
           >
             THEM
@@ -79,7 +71,7 @@ export function FlightPath() {
           <text
             y="70"
             textAnchor="middle"
-            className="fill-[#7A8199]"
+            className="fill-[#6F6759]"
             style={{ font: "400 11px var(--font-outfit)" }}
           >
             in India
@@ -92,29 +84,31 @@ export function FlightPath() {
             width="44"
             height="34"
             rx="6"
-            fill="#14213D"
-            stroke="#E8983A"
+            fill="#1D2B45"
+            stroke="#E2892A"
             strokeWidth="1.5"
           />
           <path
             d="M 0 10 h 15 l 5 -6 h 24"
             fill="none"
-            stroke="#E8983A"
+            stroke="#E2892A"
             strokeWidth="1.5"
           />
           <path
             d="M 12 22 h 20 M 12 27 h 13"
-            stroke="#F3C07A"
+            stroke="#F7D9A8"
             strokeWidth="1.5"
             strokeLinecap="round"
-            opacity="0.8"
+            opacity="0.85"
           />
         </g>
       </svg>
 
-      <figcaption className="mt-2 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-dark/80">
+      <figcaption className="mt-2 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
         <span>Home, every day</span>
-        <span className="text-marigold">·</span>
+        <span className="text-marigold" aria-hidden="true">
+          ·
+        </span>
         <span>Health Archive, always current</span>
       </figcaption>
     </figure>

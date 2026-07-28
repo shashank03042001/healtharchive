@@ -7,10 +7,11 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const marigold = "#E8983A";
-const marigoldLight = "#F3C07A";
-const paperWhite = "#FDFBF5";
-const mutedDark = "#B9C0D4";
+const marigold = "#E2892A";
+const marigoldDeep = "#9D5A12";
+const betel = "#3D6B4E";
+const ink = "#1D2B45";
+const muted = "#6F6759";
 
 function Mark({ s }: { s: number }) {
   return (
@@ -23,12 +24,12 @@ function Mark({ s }: { s: number }) {
       />
       <path
         d="M 1 28 h 8 l 5 -9 l 7 16 l 4 -7 h 16"
-        stroke={paperWhite}
+        stroke={ink}
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="45" cy="28" r="3" fill={marigoldLight} />
+      <circle cx="45" cy="28" r="3" fill={marigold} />
     </svg>
   );
 }
@@ -49,10 +50,10 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px",
-          backgroundColor: "#0B1226",
+          backgroundColor: "#FDF8F0",
           backgroundImage:
-            "radial-gradient(circle at 75% 20%, rgba(232,152,58,0.16), transparent 55%), radial-gradient(circle, rgba(253,251,245,0.05) 1.5px, transparent 1.5px)",
-          backgroundSize: "100% 100%, 28px 28px",
+            "radial-gradient(circle at 75% 15%, rgba(226,137,42,0.28), transparent 58%), radial-gradient(circle at 5% 95%, rgba(61,107,78,0.12), transparent 55%), radial-gradient(circle, rgba(29,43,69,0.07) 1.5px, transparent 1.5px)",
+          backgroundSize: "100% 100%, 100% 100%, 28px 28px",
           fontFamily: "Outfit",
         }}
       >
@@ -60,8 +61,8 @@ export default async function Image() {
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <Mark s={64} />
           <div style={{ display: "flex", fontSize: 40, fontWeight: 600 }}>
-            <span style={{ color: paperWhite }}>Health</span>
-            <span style={{ color: marigoldLight }}>Archive</span>
+            <span style={{ color: ink }}>Health</span>
+            <span style={{ color: marigoldDeep }}>Archive</span>
           </div>
         </div>
 
@@ -79,9 +80,9 @@ export default async function Image() {
             strokeWidth="2.5"
             strokeDasharray="2 12"
             strokeLinecap="round"
-            opacity="0.55"
+            opacity="0.75"
           />
-          <circle cx="40" cy="110" r="7" fill="none" stroke={paperWhite} strokeWidth="3" opacity="0.7" />
+          <circle cx="40" cy="110" r="7" fill="none" stroke={betel} strokeWidth="3" opacity="0.85" />
           <circle cx="640" cy="95" r="7" fill={marigold} />
         </svg>
 
@@ -92,7 +93,7 @@ export default async function Image() {
               fontSize: 26,
               fontWeight: 600,
               letterSpacing: 8,
-              color: marigoldLight,
+              color: marigoldDeep,
               textTransform: "uppercase",
             }}
           >
@@ -107,12 +108,12 @@ export default async function Image() {
               fontWeight: 600,
               lineHeight: 1.08,
               letterSpacing: -2,
-              color: paperWhite,
+              color: ink,
             }}
           >
             <span>Thousands of miles away.</span>
             <span style={{ display: "flex" }}>
-              Never&nbsp;<span style={{ color: marigold }}>out of reach</span>.
+              Never&nbsp;<span style={{ color: marigoldDeep }}>out of reach</span>.
             </span>
           </div>
         </div>
@@ -125,7 +126,7 @@ export default async function Image() {
             gap: 16,
             fontSize: 27,
             fontWeight: 400,
-            color: mutedDark,
+            color: muted,
           }}
         >
           <span>Annual healthcare support membership</span>

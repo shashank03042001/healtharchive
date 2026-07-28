@@ -42,13 +42,13 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative bg-indigo-ha py-24 sm:py-32">
+    <section id="faq" className="relative bg-paper-white py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <BlurFade>
           <Eyebrow center>Frequently asked</Eyebrow>
         </BlurFade>
         <BlurFade delay={0.1}>
-          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-paper-white sm:text-4xl">
+          <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Questions families usually ask.
           </h2>
         </BlurFade>
@@ -56,23 +56,23 @@ export function Faq() {
         <div className="mt-14">
           {faqs.map((f, i) => (
             <BlurFade key={f.code} delay={0.05 * i}>
-              <div className="border-b border-paper-white/10">
+              <div className="border-b border-line">
                 <button
                   type="button"
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
-                  className="flex w-full items-center gap-5 py-6 text-left"
+                  className="group flex w-full items-center gap-5 py-6 text-left"
                 >
-                  <span className="font-mono text-xs text-marigold/80">
+                  <span className="font-mono text-xs text-marigold-deep">
                     {f.code}
                   </span>
-                  <span className="flex-1 text-lg font-medium text-paper-white">
+                  <span className="flex-1 text-lg font-medium text-ink">
                     {f.q}
                   </span>
                   <motion.span
                     animate={{ rotate: open === i ? 45 : 0 }}
                     transition={{ duration: 0.25 }}
-                    className="grid size-8 shrink-0 place-items-center rounded-full border border-paper-white/20 text-marigold-light"
+                    className="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 text-marigold-deep transition-colors group-hover:border-marigold group-hover:bg-marigold/10"
                     aria-hidden="true"
                   >
                     <svg className="size-3.5" viewBox="0 0 14 14" fill="none">
@@ -94,7 +94,7 @@ export function Faq() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-7 pl-[68px] pr-12 text-[15px] font-light leading-relaxed text-muted-dark">
+                      <p className="pb-7 pl-[68px] pr-12 text-[15px] font-light leading-relaxed text-muted">
                         {f.a}
                       </p>
                     </motion.div>

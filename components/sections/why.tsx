@@ -11,11 +11,11 @@ const worries = [
 
 export function Why() {
   return (
-    <section id="why" className="grain relative bg-paper py-24 sm:py-32">
+    <section id="why" className="grain relative bg-cream py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div>
           <BlurFade>
-            <Eyebrow tone="light">Why HealthArchive</Eyebrow>
+            <Eyebrow>Why HealthArchive</Eyebrow>
           </BlurFade>
           <BlurFade delay={0.1}>
             <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -39,7 +39,7 @@ export function Why() {
         </div>
 
         <BlurFade delay={0.15}>
-          <div className="relative mx-auto max-w-md rotate-[1.5deg] rounded-2xl border border-line bg-paper-white p-8 shadow-[0_24px_60px_-24px_rgba(27,42,74,0.25)] transition-transform duration-500 hover:rotate-0">
+          <div className="relative mx-auto max-w-md rotate-[1.5deg] rounded-2xl border border-line bg-paper-white p-8 shadow-[0_24px_60px_-24px_rgba(29,43,69,0.18)] transition-transform duration-500 hover:rotate-0">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
               The 2 a.m. worry list
             </p>

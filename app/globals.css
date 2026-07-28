@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* HealthArchive ledger palette */
-  --color-indigo-ha: #14213d;
-  --color-indigo-deep: #0b1226;
-  --color-marigold: #e8983a;
-  --color-marigold-light: #f3c07a;
-  --color-paper: #f6efe3;
-  --color-paper-white: #fdfbf5;
-  --color-betel: #3f6b4f;
-  --color-ink: #1b2a4a;
-  --color-muted: #7a7264;
-  --color-muted-dark: #b9c0d4;
-  --color-line: #e3d9c6;
+  /* HealthArchive ledger palette — warm, light-first */
+  --color-cream: #fdf8f0;
+  --color-sand: #f7efe1;
+  --color-paper-white: #ffffff;
+
+  --color-ink: #1d2b45;
+  --color-ink-soft: #46536c;
+  --color-muted: #6f6759;
+  --color-line: #ecdfc9;
+
+  --color-marigold: #e2892a;
+  --color-marigold-deep: #9d5a12;
+  --color-marigold-light: #f7d9a8;
+
+  --color-betel: #3d6b4e;
+  --color-betel-light: #6f9a7d;
+
+  /* Deep tones — reserved for the closing block and the Care card */
+  --color-indigo-ha: #1e3050;
+  --color-indigo-deep: #17263f;
+  --color-muted-dark: #b3bbcd;
 
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -43,15 +52,27 @@ html {
 }
 
 body {
-  background: var(--color-indigo-deep);
-  color: var(--color-paper-white);
+  background: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-marigold);
-  color: var(--color-indigo-deep);
+  background: var(--color-marigold-light);
+  color: var(--color-ink);
+}
+
+/* Warm sunrise wash behind the hero */
+.hero-wash {
+  background:
+    radial-gradient(
+      120% 70% at 50% -10%,
+      rgba(247, 217, 168, 0.75) 0%,
+      rgba(253, 246, 233, 0.6) 45%,
+      transparent 75%
+    ),
+    linear-gradient(to bottom, var(--color-sand), var(--color-cream) 70%);
 }
 
 /* Dashed ledger rule between entries */
@@ -64,7 +85,7 @@ body {
   );
   background-size: 14px 1px;
   background-repeat: repeat-x;
-  opacity: 0.35;
+  opacity: 0.45;
 }
 
 /* Subtle paper grain */
@@ -73,7 +94,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

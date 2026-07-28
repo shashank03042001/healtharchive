@@ -10,7 +10,7 @@ export function ShimmerLink({
   return (
     <a
       href={href}
-      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-marigold px-7 py-3.5 text-[15px] font-semibold text-indigo-deep shadow-[0_8px_30px_-6px_rgba(232,152,58,0.55)] transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-8px_rgba(232,152,58,0.7)]"
+      className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-marigold to-[#d2761c] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_28px_-8px_rgba(157,90,18,0.55)] transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-10px_rgba(157,90,18,0.65)]"
     >
       <span
         aria-hidden="true"
@@ -38,19 +38,19 @@ export function ShimmerLink({
 export function GhostLink({
   href,
   children,
-  tone = "dark",
+  onDark = false,
 }: {
   href: string;
   children: ReactNode;
-  tone?: "dark" | "light";
+  onDark?: boolean;
 }) {
   return (
     <a
       href={href}
       className={
-        tone === "dark"
-          ? "inline-flex items-center justify-center rounded-full border border-paper-white/25 px-7 py-3.5 text-[15px] font-medium text-paper-white/90 transition-colors duration-300 hover:border-marigold-light/60 hover:text-marigold-light"
-          : "inline-flex items-center justify-center rounded-full border border-ink/20 px-7 py-3.5 text-[15px] font-medium text-ink transition-colors duration-300 hover:border-marigold hover:text-marigold"
+        onDark
+          ? "inline-flex items-center justify-center rounded-full border border-paper-white/25 bg-paper-white/5 px-7 py-3.5 text-[15px] font-medium text-paper-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-marigold-light/60 hover:text-marigold-light"
+          : "inline-flex items-center justify-center rounded-full border border-ink/15 bg-paper-white/70 px-7 py-3.5 text-[15px] font-medium text-ink shadow-sm backdrop-blur-sm transition-colors duration-300 hover:border-marigold hover:text-marigold-deep"
       }
     >
       {children}

@@ -60,16 +60,16 @@ const features: {
 
 const toneClass = {
   essential: "border-betel/30 bg-betel/10 text-betel",
-  care: "border-marigold/40 bg-marigold/10 text-[#b06f1d]",
-  both: "border-ink/15 bg-ink/5 text-ink/70",
+  care: "border-marigold/40 bg-marigold/10 text-marigold-deep",
+  both: "border-ink/15 bg-ink/5 text-ink-soft",
 };
 
 export function Included() {
   return (
-    <section id="included" className="grain relative bg-paper py-24 sm:py-32">
+    <section id="included" className="grain relative bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <BlurFade>
-          <Eyebrow tone="light">What&apos;s included</Eyebrow>
+          <Eyebrow>What&apos;s included</Eyebrow>
         </BlurFade>
         <BlurFade delay={0.1}>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -80,9 +80,9 @@ export function Included() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <BlurFade key={f.num} delay={0.08 * (i % 3)}>
-              <article className="group flex h-full flex-col rounded-2xl border border-line bg-paper-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(27,42,74,0.28)]">
+              <article className="group flex h-full flex-col rounded-2xl border border-line bg-paper-white p-7 shadow-[0_2px_10px_-4px_rgba(29,43,69,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-marigold/40 hover:shadow-[0_20px_50px_-20px_rgba(29,43,69,0.22)]">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-sm text-marigold">{f.num}</span>
+                  <span className="font-mono text-sm text-marigold-deep">{f.num}</span>
                   {f.perParent && (
                     <span className="font-mono text-[10px] uppercase tracking-wider text-betel">
                       per parent enrolled
