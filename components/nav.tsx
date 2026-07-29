@@ -2,6 +2,7 @@ import { Logo } from "./logo";
 
 const links = [
   { label: "Why", href: "#why" },
+  { label: "The app", href: "#app" },
   { label: "How it works", href: "#how" },
   { label: "What's included", href: "#included" },
   { label: "Membership", href: "#membership" },
