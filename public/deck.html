@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HealthArchive — Membership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#1D2B45;
+    --navy-deep:#141F35;
+    --marigold:#E2892A;
+    --marigold-lt:#F2B25E;
+    --green:#3F7D5C;
+    --cream:#FBF6EE;
+    --white:#FFFFFF;
+    --muted:#5A6478;
+    --muted-lt:#A9B2C2;
+    --rule:#DCE0E7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Outfit',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:#0d1526;color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+
+  /* ---- stage ---- */
+  #stage{
+    position:relative;
+    width:min(100vw,calc(100vh * 16 / 9));
+    height:min(100vh,calc(100vw * 9 / 16));
+    overflow:hidden;
+    box-shadow:0 30px 90px rgba(0,0,0,.5);
+  }
+  .slide{
+    position:absolute;inset:0;
+    padding:5.2% 5.6%;
+    display:none;
+    flex-direction:column;
+    background:var(--white);
+    container-type:size;
+  }
+  .slide.on{display:flex}
+  .slide.dark{background:var(--navy);color:var(--white)}
+
+  /* type scale keyed to slide height so it holds at any size */
+  .eyebrow{
+    font-size:1.55cqh;font-weight:600;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--marigold);margin-bottom:2.2cqh;
+  }
+  h1{font-size:8.4cqh;font-weight:600;line-height:1.06;letter-spacing:-.02em}
+  h2{font-size:5.6cqh;font-weight:600;line-height:1.14;letter-spacing:-.015em;color:var(--navy)}
+  .dark h2{color:var(--white)}
+  .lede{font-size:2.5cqh;font-weight:300;line-height:1.55;color:var(--muted);margin-top:2.6cqh;max-width:64ch}
+  .dark .lede{color:var(--muted-lt)}
+
+  /* ---- cards ---- */
+  .row{display:grid;gap:1.9cqh;margin-top:auto;margin-bottom:auto}
+  .r3{grid-template-columns:repeat(3,1fr)}
+  .r4{grid-template-columns:repeat(4,1fr)}
+  .r2{grid-template-columns:1fr 1fr}
+  .card{
+    background:var(--cream);border-radius:1.6cqh;padding:3.4cqh 3cqh;
+  }
+  .dark .card{background:var(--navy-deep)}
+  .card h3{font-size:3.1cqh;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+  .dark .card h3{color:var(--white)}
+  .card p{font-size:2.15cqh;font-weight:300;line-height:1.5;color:var(--muted);margin-top:1.5cqh}
+  .dark .card p{color:var(--white);opacity:.92}
+  .stamp{
+    font-size:1.75cqh;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--marigold);margin-bottom:1.4cqh;display:block;
+  }
+
+  /* ---- timeline ---- */
+  .track{position:relative;margin:auto 0;padding-top:1cqh}
+  .track .line{position:absolute;top:3.1cqh;left:2.6cqh;right:2.6cqh;height:1px;background:var(--rule)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+  .step .dot{
+    width:5.4cqh;height:5.4cqh;border-radius:50%;background:var(--marigold);
+    color:#fff;display:grid;place-items:center;font-size:2.2cqh;font-weight:600;
+    position:relative;z-index:1;
+  }
+  .step:last-child .dot{background:var(--muted-lt)}
+  .step .when{font-size:1.7cqh;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold);margin-top:2.4cqh}
+  .step p{font-size:2.1cqh;font-weight:300;line-height:1.45;color:var(--navy);margin-top:1cqh;padding-right:2.4cqh}
+
+  .banner{
+    background:var(--cream);border-radius:1.4cqh;padding:3.2cqh 3.6cqh;
+    font-size:3cqh;font-weight:600;line-height:1.3;color:var(--navy);letter-spacing:-.01em;
+  }
+  .banner.solid{background:var(--navy);color:var(--white)}
+
+  /* ---- lists ---- */
+  ul.ticks{list-style:none;margin-top:2.4cqh}
+  ul.ticks li{
+    position:relative;padding-left:3.4cqh;margin-bottom:2.1cqh;
+    font-size:2.25cqh;font-weight:300;line-height:1.4;
+  }
+  ul.ticks li::before{
+    content:"";position:absolute;left:0;top:.72em;
+    width:1.1cqh;height:1.1cqh;border-radius:50%;background:var(--marigold);
+  }
+  .panel{border-radius:1.6cqh;padding:3.4cqh 3.2cqh;height:100%}
+  .panel.navy{background:var(--navy);color:var(--white)}
+  .panel.cream{background:var(--cream);color:var(--navy)}
+  .panel .sub{font-size:2cqh;font-weight:300;font-style:italic;opacity:.72;margin-top:.6cqh}
+
+  /* rows with numbers */
+  .duties{display:flex;flex-direction:column;gap:2.4cqh;margin-top:auto;margin-bottom:auto}
+  .duty{display:flex;gap:2.4cqh;align-items:flex-start}
+  .duty .n{
+    flex:0 0 auto;width:4.6cqh;height:4.6cqh;border-radius:50%;background:var(--marigold);
+    color:#fff;display:grid;place-items:center;font-size:2cqh;font-weight:600;margin-top:.2cqh;
+  }
+  .duty h4{font-size:2.7cqh;font-weight:600;letter-spacing:-.01em}
+  .duty p{font-size:2.1cqh;font-weight:300;color:var(--muted);line-height:1.45;margin-top:.5cqh}
+
+  .strike{
+    background:var(--cream);border-radius:.9cqh;padding:1.9cqh 2.6cqh;margin-bottom:1.5cqh;
+    font-size:2.35cqh;font-weight:300;color:var(--muted);text-decoration:line-through;
+    text-decoration-color:var(--marigold);text-decoration-thickness:2px;
+  }
+
+  .price{font-size:16cqh;font-weight:600;color:var(--marigold);line-height:.95;letter-spacing:-.03em}
+  .permo{font-size:2.7cqh;font-weight:300;color:var(--muted-lt);margin-left:1.6cqh}
+
+  .foot{margin-top:auto;font-size:2cqh;font-weight:300;font-style:italic;color:var(--muted)}
+  .dark .foot{color:var(--muted-lt)}
+  .num{position:absolute;right:3.4%;bottom:3.4%;font-size:1.6cqh;color:var(--muted-lt)}
+
+  .pillars{display:flex;gap:5cqh;margin-top:5cqh}
+  .pillar{display:flex;align-items:center;gap:1.2cqh;font-size:2.1cqh;font-weight:400}
+  .pillar i{width:1.2cqh;height:1.2cqh;border-radius:50%;background:var(--marigold);display:block}
+
+  /* ---- chrome ---- */
+  #bar{
+    position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;z-index:10;
+    background:rgba(255,255,255,.09);backdrop-filter:blur(8px);
+    border-radius:999px;padding:7px 16px;
+  }
+  #bar button{
+    background:none;border:0;color:#fff;opacity:.75;cursor:pointer;
+    font-family:inherit;font-size:15px;line-height:1;padding:4px 6px;
+  }
+  #bar button:hover{opacity:1}
+  #count{color:#fff;opacity:.75;font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+
+  @media print{
+    @page{size:297mm 167mm;margin:0}
+    body{display:block;overflow:visible;background:#fff}
+    #stage{width:297mm;height:auto;box-shadow:none}
+    .slide{display:flex !important;position:relative;width:297mm;height:167mm;page-break-after:always;break-after:page}
+    #bar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- 1 -->
+  <section class="slide dark on">
+    <div style="margin:auto 0">
+      <div class="eyebrow">HealthArchive</div>
+      <h1>Thousands of miles away.<br><span style="color:var(--marigold)">Never out of reach.</span></h1>
+      <p class="lede" style="max-width:52ch">An annual healthcare membership for parents living on their own in India — a nurse who visits them every month, and one place where all their health records live.</p>
+      <div class="pillars">
+        <span class="pillar"><i></i>A nurse on the ground</span>
+        <span class="pillar"><i></i>The family app included</span>
+        <span class="pillar"><i></i>Every record kept</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="eyebrow">The problem</div>
+    <h2>You call every day. You still don't know how they are.</h2>
+    <p class="lede">Distance doesn't stop you caring. It stops you knowing. Whatever you hear has already been filtered by a parent who doesn't want to worry you.</p>
+    <div class="row r3">
+      <div class="card"><h3>&ldquo;Fine, beta.&rdquo;</h3><p>The answer to every question about their health — whether or not it's true.</p></div>
+      <div class="card"><h3>Records everywhere</h3><p>Reports at one hospital, prescriptions in a drawer, scans on somebody's WhatsApp.</p></div>
+      <div class="card"><h3>20 hours away</h3><p>The distance between you and the moment something actually goes wrong.</p></div>
+    </div>
+    <p class="foot">None of this is a failure of love. It's a failure of information.</p>
+    <span class="num">2</span>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="eyebrow">Why it's hard today</div>
+    <h2>One small health question takes three weeks to answer</h2>
+    <div class="track">
+      <div class="line"></div>
+      <div class="steps">
+        <div class="step"><div class="dot">1</div><div class="when">Day 1</div><p>Your mother says she's been feeling weak.</p></div>
+        <div class="step"><div class="dot">2</div><div class="when">Day 5</div><p>A relative finally takes her to a doctor.</p></div>
+        <div class="step"><div class="dot">3</div><div class="when">Day 8</div><p>Someone drives her to a lab for blood tests.</p></div>
+        <div class="step"><div class="dot">4</div><div class="when">Day 15</div><p>Reports are collected. Nobody reads them properly.</p></div>
+        <div class="step"><div class="dot">5</div><div class="when">Day 21</div><p>A follow-up visit. You hear about it on the phone.</p></div>
+      </div>
+    </div>
+    <div class="banner">Three weeks. Four phone calls. And nothing written down at the end of it.</div>
+    <span class="num">3</span>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide dark">
+    <div class="eyebrow">What changes</div>
+    <h2>We close the same loop in a day</h2>
+    <div class="row r4">
+      <div class="card"><span class="stamp">10:00 am</span><p>Your nurse arrives for the monthly visit. Blood pressure reads high.</p></div>
+      <div class="card"><span class="stamp">10:20 am</span><p>She gets a doctor on video — with this morning's readings already in hand.</p></div>
+      <div class="card"><span class="stamp">12:00 pm</span><p>A blood sample is collected at home. She books it before she leaves.</p></div>
+      <div class="card"><span class="stamp">Next day</span><p>Results, the doctor's note and a new prescription — all in your app.</p></div>
+    </div>
+    <div style="margin-top:1cqh">
+      <div style="font-size:4.4cqh;font-weight:600;color:var(--marigold);letter-spacing:-.015em">Same-day action. Next-day answers.</div>
+      <p class="lede" style="margin-top:1.4cqh;max-width:72ch">It works because someone qualified is already standing in the room — and everything she arranges is already paid for.</p>
+    </div>
+    <span class="num">4</span>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="eyebrow">Who shows up</div>
+    <h2>One nurse. Assigned to your family. All year.</h2>
+    <div class="row r2" style="align-items:start">
+      <div>
+        <p class="lede" style="margin-top:1.6cqh">Not a call centre. Not a different person every visit. Someone who learns your parents' history and notices what changed since last month.</p>
+        <div class="panel navy" style="margin-top:3cqh">
+          <h3 style="font-size:3.2cqh;font-weight:600;color:var(--marigold)">A trained nurse</h3>
+          <p style="font-size:2.15cqh;font-weight:300;line-height:1.5;margin-top:1.2cqh">She takes the readings, reads the reports, and knows when something needs a doctor today rather than next week.</p>
+        </div>
+      </div>
+      <div class="duties" style="margin:0">
+        <div class="duty"><div class="n">1</div><div><h4>A home visit every month</h4><p>Fixed and scheduled — not something you have to remember to ask for.</p></div></div>
+        <div class="duty"><div class="n">2</div><div><h4>A phone call every month</h4><p>In between visits, so nothing goes unnoticed for long.</p></div></div>
+        <div class="duty"><div class="n">3</div><div><h4>She goes to the doctor with them</h4><p>Registration, the waiting, the reports, and a summary you can actually read.</p></div></div>
+        <div class="duty"><div class="n">4</div><div><h4>And handles the small things</h4><p>Bills, banking, paperwork, the phone that stopped working.</p></div></div>
+      </div>
+    </div>
+    <span class="num">5</span>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="eyebrow">What you keep</div>
+    <h2>Every visit becomes a record you keep for good</h2>
+    <p class="lede">Right now their medical history lives in plastic folders and hospital basements. With us it lives in one place, in plain English, and it grows every year.</p>
+    <div class="row r4">
+      <div class="card"><h3 style="font-size:2.8cqh">Readings</h3><p>Blood pressure, pulse, weight and sugar from every single visit.</p></div>
+      <div class="card"><h3 style="font-size:2.8cqh">Prescriptions</h3><p>What was prescribed, by whom, when — and what it replaced.</p></div>
+      <div class="card"><h3 style="font-size:2.8cqh">Lab reports</h3><p>Every test, filed the day it comes back, tracked over time.</p></div>
+      <div class="card"><h3 style="font-size:2.8cqh">Simple notes</h3><p>What happened, what the doctor said, what happens next.</p></div>
+    </div>
+    <div class="banner solid">In year one it's useful. By year three it's the only complete record of your parents' health that exists anywhere.</div>
+    <span class="num">6</span>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="eyebrow">The membership</div>
+    <h2>What you get</h2>
+    <div class="row r2" style="margin-top:3cqh">
+      <div class="panel navy">
+        <span class="stamp">Every month, without asking</span>
+        <div class="sub" style="color:var(--muted-lt)">We just do these</div>
+        <ul class="ticks">
+          <li>A nurse assigned to your family by name</li>
+          <li>12 home visits a year, covering both parents</li>
+          <li>12 check-in calls, spaced between the visits</li>
+          <li>Your Health Archive, updated after every visit</li>
+          <li>Accident cover for two family members</li>
+          <li>A simple written update after anything important</li>
+        </ul>
+      </div>
+      <div class="panel cream">
+        <span class="stamp">Whenever you need it</span>
+        <div class="sub">Just ask — nothing costs extra</div>
+        <ul class="ticks">
+          <li>Doctor visits with your nurse alongside them</li>
+          <li>Appointments booked and followed up, no limit</li>
+          <li>Blood tests at home when a doctor asks for them</li>
+          <li>Video consults, with your nurse in the room</li>
+          <li>Bills, banking, paperwork and errands</li>
+          <li>Help with admission if there's an emergency</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot">Everything covers both parents in one household.</p>
+    <span class="num">7</span>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <div class="eyebrow">To be clear</div>
+    <h2>What we are not</h2>
+    <p class="lede">We'd rather tell you our limits now than have you find them in an emergency.</p>
+    <div class="row r2" style="align-items:start;margin-top:3cqh">
+      <div>
+        <div class="strike">Health insurance</div>
+        <div class="strike">A hospital</div>
+        <div class="strike">A replacement for their family doctor</div>
+        <div class="strike" style="margin-bottom:0">A provider of medical treatment</div>
+      </div>
+      <div class="panel" style="background:var(--green);color:#fff">
+        <h3 style="font-size:3.2cqh;font-weight:600">What we actually do</h3>
+        <p style="font-size:2.2cqh;font-weight:300;line-height:1.5;margin-top:1.4cqh">We work alongside the doctors and hospitals your parents already trust — arranging, accompanying, writing it all down, and speaking up for them.</p>
+        <p style="font-size:2.2cqh;font-weight:300;line-height:1.5;margin-top:1.8cqh">We never diagnose, prescribe, or make medical decisions.</p>
+      </div>
+    </div>
+    <p class="foot">In an emergency we arrange the ambulance, reach the hospital, handle admission and deposits, and keep you updated. The medical care is the hospital's.</p>
+    <span class="num">8</span>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide dark">
+    <div class="eyebrow">Membership</div>
+    <h2>One membership. Both parents. No surprises.</h2>
+    <div class="row r2" style="align-items:center">
+      <div>
+        <div style="display:flex;align-items:baseline"><span class="price">$85</span><span class="permo">per month</span></div>
+        <p style="font-size:2.5cqh;font-weight:300;margin-top:3cqh;color:#fff">Billed once a year at $1,020.<br>Less than $3 a day.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.9cqh">
+        <div class="card"><h3 style="font-size:2.7cqh;color:var(--marigold)">Covers both parents</h3><p>One household, one price. We don't charge per parent.</p></div>
+        <div class="card"><h3 style="font-size:2.7cqh;color:var(--marigold)">Nothing to join</h3><p>No setup charge, no sign-up fee. The first visit is included.</p></div>
+        <div class="card"><h3 style="font-size:2.7cqh;color:var(--marigold)">Stop any time</h3><p>We refund the months you haven't used. No lock-in.</p></div>
+      </div>
+    </div>
+    <p class="foot">Similar memberships in India cost the same and only do things when you remember to ask. We do them anyway.</p>
+    <span class="num">9</span>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <div class="eyebrow">Getting started</div>
+    <h2>Your parents meet their nurse within two weeks</h2>
+    <div class="row r3">
+      <div class="card"><h3 style="font-size:4.4cqh;color:var(--marigold);font-weight:600">01</h3><h3 style="margin-top:1.6cqh">A 20-minute call</h3><p>You tell us about your parents — where they live, what they're managing, what worries you most.</p></div>
+      <div class="card"><h3 style="font-size:4.4cqh;color:var(--marigold);font-weight:600">02</h3><h3 style="margin-top:1.6cqh">We come and meet them</h3><p>Your nurse visits your parents at home, with you on video if you'd like to be there.</p></div>
+      <div class="card"><h3 style="font-size:4.4cqh;color:var(--marigold);font-weight:600">03</h3><h3 style="margin-top:1.6cqh">The first month starts</h3><p>First readings taken, old records scanned in, and the app set up for everyone you invite.</p></div>
+    </div>
+    <div class="banner solid" style="display:flex;align-items:center;justify-content:space-between;gap:4cqh">
+      <div>
+        <div style="font-size:3.4cqh;font-weight:600">Be there, from anywhere.</div>
+        <div style="font-size:2.4cqh;font-weight:400;color:var(--marigold);margin-top:.8cqh">hello@healtharchive.in &nbsp;·&nbsp; healtharchive.in</div>
+      </div>
+      <div style="font-size:1.95cqh;font-weight:300;color:var(--muted-lt);max-width:34ch;line-height:1.45">We're starting with a small number of families in Hyderabad, so our nurses stay close enough to reach a hospital quickly.</div>
+    </div>
+    <span class="num">10</span>
+  </section>
+
+</div>
+
+<div id="bar">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count">1 / 10</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="full" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const count = document.getElementById('count');
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('full').onclick = () =>
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft','PageUp'].includes(e.key))        { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+    if (e.key === 'f')    document.getElementById('full').click();
+  });
+
+  // advance on click, but not when using the control bar
+  document.getElementById('stage').addEventListener('click', e => {
+    if (!e.target.closest('#bar')) show(i + 1);
+  });
+
+  let x0 = null;
+  addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  }, {passive:true});
+
+  show(parseInt(location.hash.slice(1)) - 1 || 0);
+</script>
+</body>
+</html>

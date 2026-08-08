@@ -10,8 +10,18 @@ const SCREEN_H = "h-[505px]";
 
 /* ---------------------------------------------------------------------------
    Device shell — deep indigo, the same tone as the closing block, so the phone
-   reads as the one solid object sitting on the warm paper wash.
+   reads as the one solid object sitting on the warm paper wash. Side buttons
+   and antenna bands sit outside the frame so the chassis reads as machined
+   metal rather than a plain rounded rectangle.
    --------------------------------------------------------------------------- */
+
+/* Button offsets are proportional to the 525px chassis (505 screen + bezel). */
+const sideButtons = [
+  { side: "left", top: 101, height: 20 }, // silent switch
+  { side: "left", top: 139, height: 40 }, // volume up
+  { side: "left", top: 189, height: 40 }, // volume down
+  { side: "right", top: 166, height: 63 }, // power
+] as const;
 
 function Phone({
   children,
@@ -21,20 +31,48 @@ function Phone({
   className?: string;
 }) {
   return (
-    <div
-      className={`relative w-[302px] rounded-[2.6rem] bg-indigo-deep p-2.5 shadow-[0_50px_100px_-35px_rgba(29,43,69,0.6),0_0_0_1px_rgba(29,43,69,0.08)] ${className}`}
-    >
-      {/* Warm rim light along the top edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[2.6rem] bg-gradient-to-b from-marigold/25 via-transparent to-transparent"
-      />
-      <div
-        className={`relative ${SCREEN_H} overflow-hidden rounded-[2.05rem] bg-cream`}
-      >
-        {/* Dynamic island */}
-        <div className="absolute left-1/2 top-2.5 z-20 h-[26px] w-[86px] -translate-x-1/2 rounded-full bg-indigo-deep" />
-        {children}
+    <div className={`relative w-[302px] ${className}`}>
+      {sideButtons.map((b) => (
+        <span
+          key={`${b.side}-${b.top}`}
+          aria-hidden="true"
+          className={`absolute w-[3px] bg-indigo-ha ${
+            b.side === "left"
+              ? "-left-[3px] rounded-l-[2px]"
+              : "-right-[3px] rounded-r-[2px]"
+          }`}
+          style={{ top: b.top, height: b.height }}
+        />
+      ))}
+
+      <div className="relative rounded-[2.6rem] bg-gradient-to-b from-indigo-ha via-indigo-deep to-indigo-ha p-2.5 shadow-[0_50px_100px_-35px_rgba(29,43,69,0.6),0_0_0_1px_rgba(29,43,69,0.08)]">
+        {/* Warm rim light along the top edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[2.6rem] bg-gradient-to-b from-marigold/25 via-transparent to-transparent"
+        />
+        {/* Machined edge highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[2.6rem] ring-1 ring-inset ring-paper-white/12"
+        />
+        {/* Antenna bands */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-[3px] w-16 -translate-x-1/2 rounded-b-sm bg-paper-white/10"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[3px] w-16 -translate-x-1/2 rounded-t-sm bg-paper-white/10"
+        />
+
+        <div
+          className={`relative ${SCREEN_H} overflow-hidden rounded-[2.05rem] bg-cream`}
+        >
+          {/* Dynamic island */}
+          <div className="absolute left-1/2 top-2.5 z-20 h-[26px] w-[86px] -translate-x-1/2 rounded-full bg-indigo-deep" />
+          {children}
+        </div>
       </div>
     </div>
   );
