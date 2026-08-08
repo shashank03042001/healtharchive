@@ -6,11 +6,11 @@ import { DotPattern } from "../ui/dot-pattern";
 import { Eyebrow } from "../ui/eyebrow";
 
 const steps = [
-  { title: "Choose your membership.", detail: "Essential or Care — whichever fits." },
-  { title: "Meet your assigned Care Partner.", detail: "One person, who gets to know your family." },
-  { title: "They support your parents all year.", detail: "Home visits, appointments, follow-ups." },
-  { title: "Every record joins the Health Archive.", detail: "Reports, prescriptions, summaries." },
-  { title: "Your family stays informed, always.", detail: "Plain-language updates, wherever you are." },
+  { title: "A 20-minute call.", detail: "You tell us about your parents and what worries you." },
+  { title: "You meet your nurse.", detail: "One person, who gets to know your family." },
+  { title: "She looks after them all year.", detail: "Monthly visits, doctor trips, follow-ups." },
+  { title: "Everything gets written down.", detail: "Reports, prescriptions, what the doctor said." },
+  { title: "You always know how they are.", detail: "In plain English, wherever you are." },
 ];
 
 const LINE_DURATION = 2.2;

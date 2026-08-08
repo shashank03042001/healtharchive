@@ -18,23 +18,28 @@ const faqs = [
   },
   {
     code: "FAQ-03",
-    q: "Why is the membership annual?",
-    a: "Healthcare requires ongoing support throughout the year. Annual memberships let us plan regular visits, preventive care and continuous coordination.",
+    q: "Is the price per parent or per household?",
+    a: "Per household. $85 a month covers both your parents — the visits, the calls, the doctor trips, all of it. We don't charge twice for the same visit.",
   },
   {
     code: "FAQ-04",
-    q: "Can I upgrade my membership later?",
-    a: "Yes. Memberships can be upgraded or renewed annually.",
+    q: "Do I have to ask for things, or does it just happen?",
+    a: "The monthly visit, the monthly call and the record-keeping happen on our schedule, whether you ask or not. Doctor visits, blood tests, video consults and errands happen when you or your parents ask — and none of them cost extra.",
   },
   {
     code: "FAQ-05",
-    q: "Does every doctor visit need HealthArchive?",
-    a: "No. The accompanied visits in your membership can be used whenever your family feels additional support would help.",
+    q: "What if my parents say they don't need this?",
+    a: "That's the most common reaction, and it usually softens within a month or two. Your nurse also helps with the ordinary things — a bill, a trip to the bank, paperwork, a phone that stopped working. Most parents look forward to the visit long before they'd admit they needed it.",
   },
   {
     code: "FAQ-06",
     q: "What happens if my parents are hospitalised?",
-    a: "HealthArchive helps your family navigate the hospital journey — paperwork, coordination, communication and discharge planning.",
+    a: "We arrange the ambulance, reach the hospital, handle the admission and the deposits, and keep your family updated throughout. The medical care itself is the hospital's — ours is everything around it.",
+  },
+  {
+    code: "FAQ-07",
+    q: "Why is it billed for the year?",
+    a: "Because looking after someone's health isn't a one-off. Paying annually lets us plan visits properly and keep the same nurse with your family throughout. If you stop early, we refund the months you haven't used.",
   },
 ];
 

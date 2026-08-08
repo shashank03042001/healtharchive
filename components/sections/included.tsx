@@ -1,68 +1,59 @@
 import { BlurFade } from "../ui/blur-fade";
 import { Eyebrow } from "../ui/eyebrow";
 
-type Tag = { text: string; tone: "essential" | "care" | "both" };
-
-const features: {
+type Feature = {
   num: string;
   title: string;
   body: string;
-  perParent?: boolean;
-  tags: Tag[];
+  tag: string;
+  /** Fixed = we do it on schedule. On request = you ask, we arrange it. */
+  fixed?: boolean;
   note?: string;
-}[] = [
+};
+
+const features: Feature[] = [
   {
     num: "01",
-    title: "Scheduled Home Health Visits",
-    body: "Your Care Partner sits with your parent, asks how they've been feeling, checks for any issues, takes their vitals, and logs it all in the app — so your family sees exactly what was found.",
-    perParent: true,
-    tags: [
-      { text: "Essential · 4/yr per parent", tone: "essential" },
-      { text: "Care · 12/yr per parent", tone: "care" },
-    ],
+    title: "A nurse visits every month",
+    body: "She sits with your parents, asks how they've really been, checks their blood pressure, sugar and weight, and writes it all into the app — so you can see exactly what she found.",
+    tag: "12 visits a year",
+    fixed: true,
   },
   {
     num: "02",
-    title: "Accompanied Doctor Visits",
-    body: "Hospital registration, appointment coordination, collecting reports, and a plain-language summary for your family.",
-    perParent: true,
-    tags: [
-      { text: "Essential · 2/yr per parent", tone: "essential" },
-      { text: "Care · 6/yr per parent", tone: "care" },
-    ],
+    title: "And calls in between",
+    body: "A short call every month, spaced between the visits. It's how we catch the small things your parents wouldn't think to mention on a Sunday phone call.",
+    tag: "12 calls a year",
+    fixed: true,
   },
   {
     num: "03",
-    title: "On-Demand Bloodwork",
-    body: "Not a fixed calendar test — bloodwork is arranged when your parent's health records or a doctor's recommendation call for it. Up to 4 bloodwork panels a year are free.",
-    tags: [{ text: "Included in both · up to 4/yr", tone: "both" }],
-    note: "Not scheduled in advance — triggered by need",
+    title: "She goes to the doctor with them",
+    body: "The registration, the waiting, collecting the reports afterwards — and then a summary written in plain English, so you actually know what was said.",
+    tag: "4 visits a year",
+    fixed: true,
   },
   {
     num: "04",
-    title: "Emergency Hospital Assistance",
-    body: "Admission support, paperwork, family communication and discharge coordination if the unexpected happens.",
-    tags: [{ text: "Included in both", tone: "both" }],
+    title: "A doctor on video, the same day",
+    body: "If something looks off during a visit, she gets a doctor on a video call there and then — with that morning's readings already in hand, and someone in the room to explain and take notes.",
+    tag: "Whenever it's needed",
+    note: "This is the part that changes everything",
   },
   {
     num: "05",
-    title: "Digital Health Archive",
-    body: "Prescriptions, reports, scans, summaries and medical history — organised in one place, accessible anytime.",
-    tags: [{ text: "Included in both", tone: "both" }],
+    title: "Blood tests at home",
+    body: "No trip to a lab. If a doctor asks for tests, the sample is collected at your parents' home that same day, and the results come back to you the next morning.",
+    tag: "Up to 4 panels a year",
+    note: "Arranged when needed, not on a fixed calendar",
   },
   {
     num: "06",
-    title: "Family Health Updates",
-    body: "A simple summary after every important event: what happened, what was advised, and what's next.",
-    tags: [{ text: "Included in both", tone: "both" }],
+    title: "Help if there's an emergency",
+    body: "We arrange the ambulance, reach the hospital, handle the admission and the deposits, and keep your family updated the whole way through.",
+    tag: "Any time",
   },
 ];
-
-const toneClass = {
-  essential: "border-betel/30 bg-betel/10 text-betel",
-  care: "border-marigold/40 bg-marigold/10 text-marigold-deep",
-  both: "border-ink/15 bg-ink/5 text-ink-soft",
-};
 
 export function Included() {
   return (
@@ -73,8 +64,14 @@ export function Included() {
         </BlurFade>
         <BlurFade delay={0.1}>
           <h2 className="mt-5 text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Every membership, all year round.
+            What we actually do, all year round.
           </h2>
+        </BlurFade>
+        <BlurFade delay={0.15}>
+          <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-muted">
+            Some of this happens on our schedule whether you ask or not. The
+            rest happens the moment you do.
+          </p>
         </BlurFade>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,9 +80,9 @@ export function Included() {
               <article className="group flex h-full flex-col rounded-2xl border border-line bg-paper-white p-7 shadow-[0_2px_10px_-4px_rgba(29,43,69,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-marigold/40 hover:shadow-[0_20px_50px_-20px_rgba(29,43,69,0.22)]">
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-sm text-marigold-deep">{f.num}</span>
-                  {f.perParent && (
+                  {f.fixed && (
                     <span className="font-mono text-[10px] uppercase tracking-wider text-betel">
-                      per parent enrolled
+                      we don&apos;t wait to be asked
                     </span>
                   )}
                 </div>
@@ -96,15 +93,16 @@ export function Included() {
                   {f.body}
                 </p>
                 <div className="ledger-rule mt-5 text-line" />
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {f.tags.map((t) => (
-                    <span
-                      key={t.text}
-                      className={`rounded-full border px-3 py-1 font-mono text-[11px] ${toneClass[t.tone]}`}
-                    >
-                      {t.text}
-                    </span>
-                  ))}
+                <div className="mt-4">
+                  <span
+                    className={`rounded-full border px-3 py-1 font-mono text-[11px] ${
+                      f.fixed
+                        ? "border-marigold/40 bg-marigold/10 text-marigold-deep"
+                        : "border-betel/30 bg-betel/10 text-betel"
+                    }`}
+                  >
+                    {f.tag}
+                  </span>
                 </div>
                 {f.note && (
                   <p className="mt-2 font-mono text-[10px] italic text-muted/80">
@@ -115,6 +113,15 @@ export function Included() {
             </BlurFade>
           ))}
         </div>
+
+        <BlurFade delay={0.3}>
+          <p className="mt-10 max-w-3xl text-sm font-light leading-relaxed text-muted">
+            All of it covers both parents in one household. Your nurse also
+            helps with the ordinary things — paying a bill, a trip to the bank,
+            paperwork, the phone that stopped working. That&apos;s often what
+            your parents end up valuing most.
+          </p>
+        </BlurFade>
       </div>
     </section>
   );

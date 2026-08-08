@@ -1,11 +1,24 @@
 import { BlurFade } from "../ui/blur-fade";
 import { Eyebrow } from "../ui/eyebrow";
 
-const sharedFeatures = [
-  "On-demand bloodwork (up to 4/yr)",
-  "Emergency hospital assistance",
-  "Digital Health Archive",
-  "Family health updates",
+// Two lists, because the distinction matters more than the feature count:
+// the left column happens on our schedule, the right happens on yours.
+const always = [
+  "A nurse assigned to your family by name",
+  "12 home visits a year, covering both parents",
+  "12 check-in calls, spaced between the visits",
+  "Your Health Archive, updated after every visit",
+  "Accident cover for two family members",
+  "A written update after anything important",
+];
+
+const onRequest = [
+  "Doctor visits with your nurse alongside them",
+  "Appointments booked and followed up, no limit",
+  "Blood tests at home when a doctor asks for them",
+  "Video consults, with your nurse in the room",
+  "Bills, banking, paperwork and errands",
+  "Help with admission if there's an emergency",
 ];
 
 function Check({ className = "text-betel" }: { className?: string }) {
@@ -40,118 +53,92 @@ export function Pricing() {
         </BlurFade>
         <BlurFade delay={0.1}>
           <h2 className="mt-5 text-center text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Choose the level of support that fits.
+            One membership. Both parents. No surprises.
           </h2>
         </BlurFade>
+        <BlurFade delay={0.15}>
+          <p className="mx-auto mt-5 max-w-xl text-center text-lg font-light leading-relaxed text-muted">
+            We kept it to a single plan, because deciding between tiers is one
+            more thing you don&apos;t need to think about.
+          </p>
+        </BlurFade>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {/* Essential */}
-          <BlurFade delay={0.15}>
-            <article className="flex h-full flex-col rounded-3xl border border-line bg-paper-white p-8 shadow-[0_4px_24px_-12px_rgba(29,43,69,0.15)]">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-betel">
-                Essential
-              </p>
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-5xl font-semibold tracking-tight text-ink">
-                  $600
+        <BlurFade delay={0.2}>
+          <article className="mt-14 overflow-hidden rounded-3xl border-2 border-marigold bg-paper-white shadow-[0_30px_70px_-30px_rgba(29,43,69,0.4)]">
+            {/* ---- price band ---- */}
+            <div className="bg-gradient-to-b from-indigo-ha to-indigo-deep px-8 py-10 text-center sm:px-12">
+              <div className="flex items-baseline justify-center gap-2">
+                <span className="text-6xl font-semibold tracking-tight text-paper-white sm:text-7xl">
+                  $85
                 </span>
-                <span className="text-muted">/yr</span>
+                <span className="text-lg text-muted-dark">/month</span>
               </div>
-              <p className="mt-1 font-mono text-xs text-muted">
-                ≈ $50/month equivalent
+              <p className="mt-3 font-mono text-xs text-marigold-light">
+                Billed once a year at $1,020 — less than $3 a day
               </p>
-              <div className="ledger-rule mt-6 text-ink" />
-              <ul className="mt-6 flex-1 space-y-3.5 text-[15px] font-light text-muted">
-                <li className="flex gap-3">
-                  <Check className="text-betel" />
-                  <span>
-                    <strong className="font-semibold text-ink">4</strong>{" "}
-                    scheduled home health visits{" "}
-                    <span className="font-mono text-xs text-betel">/ parent</span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <Check className="text-betel" />
-                  <span>
-                    <strong className="font-semibold text-ink">2</strong>{" "}
-                    accompanied doctor visits{" "}
-                    <span className="font-mono text-xs text-betel">/ parent</span>
-                  </span>
-                </li>
-                {sharedFeatures.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <Check className="text-betel" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted-dark">
+                <span>Covers both parents</span>
+                <span className="hidden text-marigold/50 sm:inline">·</span>
+                <span>No joining fee</span>
+                <span className="hidden text-marigold/50 sm:inline">·</span>
+                <span>Stop any time</span>
+              </div>
+            </div>
+
+            {/* ---- what you get ---- */}
+            <div className="grid gap-10 px-8 py-10 sm:px-12 sm:py-12 md:grid-cols-2 md:gap-14">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-marigold-deep">
+                  Every month, without asking
+                </p>
+                <p className="mt-2 text-sm font-light italic text-muted">
+                  We just do these
+                </p>
+                <ul className="mt-6 space-y-3.5 text-[15px] font-light text-muted">
+                  {always.map((f) => (
+                    <li key={f} className="flex gap-3">
+                      <Check className="text-marigold" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="md:border-l md:border-line md:pl-14">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-betel">
+                  Whenever you need it
+                </p>
+                <p className="mt-2 text-sm font-light italic text-muted">
+                  Just ask — nothing costs extra
+                </p>
+                <ul className="mt-6 space-y-3.5 text-[15px] font-light text-muted">
+                  {onRequest.map((f) => (
+                    <li key={f} className="flex gap-3">
+                      <Check className="text-betel" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="px-8 pb-10 sm:px-12">
               <a
                 href="#membership"
-                className="mt-8 rounded-full border border-betel/50 py-3.5 text-center text-[15px] font-semibold text-betel transition-colors hover:bg-betel hover:text-paper-white"
+                className="block rounded-full bg-marigold py-4 text-center text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(157,90,18,0.6)] transition-colors hover:bg-marigold-deep"
               >
-                Choose Essential
+                Start with a 20-minute call
               </a>
-            </article>
-          </BlurFade>
-
-          {/* Care */}
-          <BlurFade delay={0.25}>
-            <article className="relative flex h-full flex-col rounded-3xl border-2 border-marigold bg-gradient-to-b from-indigo-ha to-indigo-deep p-8 shadow-[0_30px_70px_-28px_rgba(29,43,69,0.55)]">
-              <span className="absolute -top-3.5 right-8 rounded-full bg-marigold px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-[0_4px_12px_-4px_rgba(157,90,18,0.6)]">
-                Most chosen
-              </span>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-marigold-light">
-                Care ⭐
-              </p>
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="text-5xl font-semibold tracking-tight text-paper-white">
-                  $900
-                </span>
-                <span className="text-muted-dark">/yr</span>
-              </div>
-              <p className="mt-1 font-mono text-xs text-muted-dark/70">
-                ≈ $75/month equivalent
-              </p>
-              <div className="ledger-rule mt-6 text-marigold" />
-              <ul className="mt-6 flex-1 space-y-3.5 text-[15px] font-light text-muted-dark">
-                <li className="flex gap-3">
-                  <Check className="text-marigold" />
-                  <span>
-                    <strong className="font-semibold text-marigold-light">12</strong>{" "}
-                    scheduled home health visits{" "}
-                    <span className="font-mono text-xs text-marigold-light/80">/ parent</span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <Check className="text-marigold" />
-                  <span>
-                    <strong className="font-semibold text-marigold-light">6</strong>{" "}
-                    accompanied doctor visits{" "}
-                    <span className="font-mono text-xs text-marigold-light/80">/ parent</span>
-                  </span>
-                </li>
-                {sharedFeatures.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <Check className="text-marigold" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#membership"
-                className="mt-8 rounded-full bg-marigold py-3.5 text-center text-[15px] font-semibold text-white transition-colors hover:bg-marigold-light hover:text-indigo-deep"
-              >
-                Choose Care
-              </a>
-            </article>
-          </BlurFade>
-        </div>
+            </div>
+          </article>
+        </BlurFade>
 
         <BlurFade delay={0.3}>
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm font-light leading-relaxed text-muted">
-            Visit allowances are per parent. Enroll both parents under one
-            membership and each receives their own schedule of home visits and
-            accompanied doctor visits.
+            Everything covers both parents in one household — we don&apos;t
+            charge per parent. We&apos;re starting with a small number of
+            families in Hyderabad, so our nurses stay close enough to reach a
+            hospital quickly.
           </p>
         </BlurFade>
       </div>

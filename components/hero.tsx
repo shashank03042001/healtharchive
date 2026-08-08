@@ -4,9 +4,9 @@ import { HeroAppPreview } from "./app-preview";
 import { GhostLink, ShimmerLink } from "./ui/shimmer-button";
 
 const pillars = [
-  { label: "A Care Partner", detail: "on the ground" },
-  { label: "The family app", detail: "included" },
-  { label: "Every record", detail: "archived" },
+  { label: "A nurse", detail: "every month" },
+  { label: "Doctor visits", detail: "handled for you" },
+  { label: "Every record", detail: "in one place" },
 ];
 
 export function Hero() {
@@ -55,15 +55,15 @@ export function Hero() {
 
             <BlurFade delay={0.2}>
               <p className="mx-auto mt-8 max-w-xl text-pretty text-lg font-light leading-relaxed text-muted lg:mx-0 sm:text-xl">
-                An annual healthcare support membership for parents living
-                independently in India — a Care Partner beside them, and an app
-                that keeps your whole family in the loop.
+                A nurse visits your parents in India every month, takes them to
+                the doctor when they need it, and keeps every report in one
+                place your whole family can see.
               </p>
             </BlurFade>
 
             <BlurFade delay={0.3}>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                <ShimmerLink href="#membership">See membership plans</ShimmerLink>
+                <ShimmerLink href="#membership">See what&apos;s included</ShimmerLink>
                 <GhostLink href="#app">See the family app</GhostLink>
               </div>
             </BlurFade>
